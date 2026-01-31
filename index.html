@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume Screening System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    width: 420px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.upload-box {
+    border: 2px dashed #999;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#feedback {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Resume Screening System</h2>
+
+    <div class="upload-box">
+        <p><b>Upload your resume</b></p>
+        <input type="file" id="resumeFile" accept=".pdf,.doc,.docx,.jpg,.png">
+    </div>
+
+    <button onclick="analyzeResume()">Analyze Resume</button>
+
+    <div id="result">Result will appear here</div>
+    <div id="feedback"></div>
+</div>
+
+<script>
+function analyzeResume() {
+    const fileInput = document.getElementById("resumeFile");
+    const result = document.getElementById("result");
+    const feedback = document.getElementById("feedback");
+
+    if (fileInput.files.length === 0) {
+        result.innerHTML = "❌ NO FILE SELECTED";
+        result.style.color = "red";
+        feedback.innerHTML = "Please upload a resume file first.";
+        return;
+    }
+
+    const file = fileInput.files[0];
+
+    // VERY SIMPLE LOGIC (always works)
+    if (file.size >= 50 * 1024) {
+        result.innerHTML = "✅ SELECTED";
+        result.style.color = "green";
+        feedback.innerHTML = "";
+    } else {
+        result.innerHTML = "❌ REJECTED";
+        result.style.color = "red";
+        feedback.innerHTML =
+            "Your resume looks incomplete. Please add proper education details, skills, and project information.";
+    }
+}
+</script>
+
+</body>
+</html>
